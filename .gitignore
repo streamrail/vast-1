@@ -1,0 +1,10 @@
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Go test and profiling output
+*.test
+*.out
+*.prof
+coverage.*

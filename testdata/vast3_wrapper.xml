@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="3.0">
+	<Ad id="w3-1" sequence="1">
+		<Wrapper>
+			<AdSystem version="3.0">DSP Wrapper</AdSystem>
+			<VASTAdTagURI>
+				<![CDATA[
+				https://dsp.example/vast3?cb=123&w=640&h=360
+				]]>
+			</VASTAdTagURI>
+			<Error><![CDATA[https://dsp.example/error?code=[ERRORCODE]]]></Error>
+			<Impression id="dsp"><![CDATA[https://dsp.example/imp?p=${AUCTION_PRICE}]]></Impression>
+			<Impression><![CDATA[https://measure.example/imp]]></Impression>
+			<Creatives>
+				<Creative id="c-1" sequence="1" AdID="ad-1">
+					<Linear>
+						<TrackingEvents>
+							<Tracking event="start"><![CDATA[https://dsp.example/start]]></Tracking>
+							<Tracking event="firstQuartile"><![CDATA[https://dsp.example/q1]]></Tracking>
+							<Tracking event="progress" offset="00:00:05"><![CDATA[https://dsp.example/p5]]></Tracking>
+							<Tracking event="progress" offset="25%"><![CDATA[https://dsp.example/p25]]></Tracking>
+							<Tracking event="complete"><![CDATA[https://dsp.example/complete]]></Tracking>
+						</TrackingEvents>
+						<VideoClicks>
+							<ClickTracking id="ct"><![CDATA[https://dsp.example/click]]></ClickTracking>
+						</VideoClicks>
+					</Linear>
+				</Creative>
+				<Creative id="c-2" sequence="1">
+					<CompanionAds required="any">
+						<Companion id="comp-1" width="300" height="250">
+							<TrackingEvents>
+								<Tracking event="creativeView"><![CDATA[https://dsp.example/comp-view]]></Tracking>
+							</TrackingEvents>
+						</Companion>
+					</CompanionAds>
+				</Creative>
+			</Creatives>
+			<Extensions>
+				<Extension type="dsp-script"><![CDATA[
+var a = 1;
+var b = 2;
+]]></Extension>
+			</Extensions>
+		</Wrapper>
+	</Ad>
+</VAST>
