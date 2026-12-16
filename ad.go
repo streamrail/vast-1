@@ -47,7 +47,7 @@ func (ad *Ad) AddCompanion(companion *Companion) {
 		wrapper.Creatives = append(wrapper.Creatives, CreativeWrapper{
 			CompanionAds: &CompanionAdsWrapper{
 				Companions: []CompanionWrapper{{
-					StaticResource:        companion.StaticResource,
+					StaticResources:       companion.StaticResources,
 					CompanionClickThrough: companion.CompanionClickThrough.URI,
 					TrackingEvents:        companion.TrackingEvents,
 				}},
@@ -254,16 +254,7 @@ func (ad *Ad) AddCompanionClickTrackings(CompanionClickTrackings ...*CompanionCl
 			}
 			for j := range cAds.Companions {
 				cAd := &cAds.Companions[j]
-				cAdsClickTrackings := cAd.CompanionClickTracking
-				if len(cAdsClickTrackings) == 0 {
-					cAdsClickTrackings = []string{}
-				}
-				companionClickTrackingStrings := make([]string, 0, len(CompanionClickTrackings))
-				for _, companionClickTracking := range CompanionClickTrackings {
-					companionClickTrackingStrings = append(companionClickTrackingStrings, companionClickTracking.URI)
-				}
-				cAdsClickTrackings = append(cAdsClickTrackings, companionClickTrackingStrings...)
-				cAd.CompanionClickTracking = cAdsClickTrackings
+				cAd.CompanionClickTracking = append(cAd.CompanionClickTracking, CompanionClickTrackings...)
 			}
 		}
 	}
