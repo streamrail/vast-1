@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VAST version="4.2">
+	<Ad id="inline-1" sequence="1">
+		<InLine>
+			<AdSystem>DSP</AdSystem>
+			<AdTitle>Icons and companions</AdTitle>
+			<Impression><![CDATA[https://dsp.example/imp]]></Impression>
+			<Survey type="text/javascript"><![CDATA[https://survey.example/s.js]]></Survey>
+			<Creatives>
+				<Creative id="linear" apiFramework="omid">
+					<UniversalAdId idRegistry="ad-id.org">UAI-9</UniversalAdId>
+					<Linear>
+						<Duration>00:00:15</Duration>
+						<MediaFiles>
+							<MediaFile delivery="progressive" type="video/mp4" width="640" height="360"><![CDATA[https://cdn.example/a.mp4]]></MediaFile>
+						</MediaFiles>
+						<Icons>
+							<Icon program="AdChoices" width="20" height="20" xPosition="right" yPosition="top" offset="00:00:01" duration="00:00:14" pxratio="2">
+								<StaticResource creativeType="image/png"><![CDATA[https://icons.example/adchoices.png]]></StaticResource>
+								<IconClicks>
+									<IconClickFallbackImages>
+										<IconClickFallbackImage height="250" width="300">
+											<AltText>Why this ad</AltText>
+											<StaticResource><![CDATA[https://icons.example/fallback.png]]></StaticResource>
+										</IconClickFallbackImage>
+									</IconClickFallbackImages>
+									<IconClickThrough><![CDATA[https://optout.example/?a=1&b=2]]></IconClickThrough>
+									<IconClickTracking id="ict"><![CDATA[https://dsp.example/icon-click]]></IconClickTracking>
+								</IconClicks>
+								<IconViewTracking><![CDATA[https://dsp.example/icon-view]]></IconViewTracking>
+							</Icon>
+							<Icon program="Brand" width="40" height="20" xPosition="left" yPosition="bottom">
+								<HTMLResource><![CDATA[<div>brand</div>]]></HTMLResource>
+							</Icon>
+						</Icons>
+					</Linear>
+				</Creative>
+				<Creative id="companions">
+					<CompanionAds>
+						<Companion id="comp-1" width="300" height="250" pxratio="2" renderingMode="end-card">
+							<StaticResource creativeType="image/png"><![CDATA[https://cdn.example/c1.png]]></StaticResource>
+							<StaticResource creativeType="image/webp"><![CDATA[https://cdn.example/c1.webp]]></StaticResource>
+							<IFrameResource><![CDATA[https://cdn.example/c1.html]]></IFrameResource>
+							<CompanionClickThrough><![CDATA[https://advertiser.example]]></CompanionClickThrough>
+							<CompanionClickTracking id="cct-1"><![CDATA[https://dsp.example/comp-click]]></CompanionClickTracking>
+						</Companion>
+					</CompanionAds>
+				</Creative>
+				<Creative id="nonlinear">
+					<NonLinearAds>
+						<NonLinear width="300" height="50">
+							<StaticResource creativeType="image/png"><![CDATA[https://cdn.example/n1.png]]></StaticResource>
+							<HTMLResource><![CDATA[<div>overlay</div>]]></HTMLResource>
+							<HTMLResource><![CDATA[<div>overlay 2</div>]]></HTMLResource>
+							<NonLinearClickTracking id="nlct"><![CDATA[https://dsp.example/nl-click]]></NonLinearClickTracking>
+						</NonLinear>
+					</NonLinearAds>
+				</Creative>
+			</Creatives>
+		</InLine>
+	</Ad>
+	<Ad id="wrapper-1" sequence="2">
+		<Wrapper>
+			<AdSystem>DSP Wrapper</AdSystem>
+			<VASTAdTagURI><![CDATA[https://dsp.example/vast]]></VASTAdTagURI>
+			<Impression><![CDATA[https://dsp.example/wimp]]></Impression>
+			<Creatives>
+				<Creative id="wlinear" apiFramework="SIMID">
+					<Linear skipoffset="00:00:05">
+						<Icons>
+							<Icon program="AdChoices" width="20" height="20" xPosition="right" yPosition="top">
+								<StaticResource creativeType="image/png"><![CDATA[https://icons.example/w-adchoices.png]]></StaticResource>
+								<IconClicks>
+									<IconClickThrough><![CDATA[https://optout.example/w]]></IconClickThrough>
+								</IconClicks>
+							</Icon>
+						</Icons>
+					</Linear>
+				</Creative>
+				<Creative id="wcompanions">
+					<CompanionAds>
+						<Companion width="728" height="90" renderingMode="concurrent">
+							<StaticResource creativeType="image/png"><![CDATA[https://cdn.example/w1.png]]></StaticResource>
+							<CompanionClickTracking id="wcct"><![CDATA[https://dsp.example/w-comp-click]]></CompanionClickTracking>
+						</Companion>
+					</CompanionAds>
+				</Creative>
+				<Creative id="wnonlinear">
+					<NonLinearAds>
+						<NonLinear>
+							<NonLinearClickTracking id="wnlct"><![CDATA[https://dsp.example/w-nl-click]]></NonLinearClickTracking>
+						</NonLinear>
+					</NonLinearAds>
+				</Creative>
+			</Creatives>
+		</Wrapper>
+	</Ad>
+</VAST>
